@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ==================================
+     LIGHT THEME
+  ================================== */
+  :root,
+  [data-theme="light"],
+  .light {
+    --background: #FAF9F7;
+    --sidebar: #FFFFFF;
+    --header: #FFFFFF;
+
+    --surface: #FFFFFF;
+    --surface-secondary: #F5F3F0;
+    --surface-elevated: #FFFFFF;
+
+    --input: #F7F5F2;
+
+    --primary: #D94F0B;
+    --primary-hover: #B94308;
+    --primary-soft: #FFF0E6;
+
+    --border: #E8E3DD;
+    --border-strong: #D6CEC5;
+
+    --text-primary: #211C18;
+    --text-secondary: #625B54;
+    --text-muted: #958C83;
+
+    --success: #16A34A;
+    --error: #DC2626;
+    --warning: #CA8A04;
+    --info: #2563EB;
+
+    /* RGB channels for Tailwind withOpacity utilities */
+    --color-canvas: 250 249 247;
+    --color-sidebar: 255 255 255;
+    --color-header: 255 255 255;
+    --color-surface-1: 255 255 255;
+    --color-surface-2: 245 243 240;
+    --color-surface-3: 255 255 255;
+    --color-input: 247 245 242;
+
+    --color-border-subtle: 232 227 221;
+    --color-border-hover: 214 206 197;
+
+    --color-text-primary: 33 28 24;
+    --color-text-secondary: 98 91 84;
+    --color-text-muted: 149 140 131;
+
+    --color-accent: 217 79 11;
+    --color-accent-hover: 185 67 8;
+    --color-accent-subtle: 255 240 230;
+    --color-accent-border: 245 190 160;
+
+    --color-success: 22 163 74;
+    --color-success-subtle: 240 253 244;
+    --color-success-border: 187 247 208;
+    --color-success-text: 21 128 61;
+
+    --color-danger: 220 38 38;
+    --color-danger-subtle: 254 242 242;
+    --color-danger-border: 254 202 202;
+    --color-danger-text: 185 28 28;
+
+    --color-warning: 202 138 4;
+    --color-warning-subtle: 254 252 232;
+    --color-warning-border: 254 240 138;
+    --color-warning-text: 161 98 7;
+
+    --color-info: 37 99 235;
+    --color-info-subtle: 239 246 255;
+    --color-info-border: 191 219 254;
+    --color-info-text: 29 78 216;
+
+    --color-scrollbar-track: #FAF9F7;
+    --color-scrollbar-thumb: #E8E3DD;
+    --color-scrollbar-hover: #D6CEC5;
+  }
+
+  /* ==================================
+     DARK THEME
+  ================================== */
+  [data-theme="dark"],
+  .dark {
+    --background: #000000;
+    --sidebar: #080808;
+    --header: #050505;
+
+    --surface: #11100E;
+    --surface-secondary: #181512;
+    --surface-elevated: #211B16;
+
+    --input: #14110E;
+
+    --primary: #F26522;
+    --primary-hover: #F87939;
+    --primary-soft: #351A0E;
+
+    --border: #302B26;
+    --border-strong: #494039;
+
+    --text-primary: #F5F3F0;
+    --text-secondary: #C9C5C0;
+    --text-muted: #817B74;
+
+    --success: #22C55E;
+    --error: #EF4444;
+    --warning: #EAB308;
+    --info: #3B82F6;
+
+    /* RGB channels for Tailwind withOpacity utilities */
+    --color-canvas: 0 0 0;
+    --color-sidebar: 8 8 8;
+    --color-header: 5 5 5;
+    --color-surface-1: 17 16 14;
+    --color-surface-2: 24 21 18;
+    --color-surface-3: 33 27 22;
+    --color-input: 20 17 14;
+
+    --color-border-subtle: 48 43 38;
+    --color-border-hover: 73 64 57;
+
+    --color-text-primary: 245 243 240;
+    --color-text-secondary: 201 197 192;
+    --color-text-muted: 129 123 116;
+
+    --color-accent: 242 101 34;
+    --color-accent-hover: 248 121 57;
+    --color-accent-subtle: 53 26 14;
+    --color-accent-border: 115 50 20;
+
+    --color-success: 34 197 94;
+    --color-success-subtle: 18 45 28;
+    --color-success-border: 28 85 45;
+    --color-success-text: 52 211 153;
+
+    --color-danger: 239 68 68;
+    --color-danger-subtle: 50 20 22;
+    --color-danger-border: 90 30 35;
+    --color-danger-text: 248 113 113;
+
+    --color-warning: 234 179 8;
+    --color-warning-subtle: 45 36 18;
+    --color-warning-border: 85 65 24;
+    --color-warning-text: 251 191 36;
+
+    --color-info: 59 130 246;
+    --color-info-subtle: 20 32 55;
+    --color-info-border: 37 53 100;
+    --color-info-text: 96 165 250;
+
+    --color-scrollbar-track: #000000;
+    --color-scrollbar-thumb: #302B26;
+    --color-scrollbar-hover: #494039;
+  }
+
+  body {
+    @apply bg-canvas text-text-primary font-sans antialiased min-h-screen transition-colors duration-150;
+    letter-spacing: -0.011em;
+  }
+
+  /* Accessible focus rings */
+  *:focus-visible {
+    @apply outline-none ring-1 ring-accent ring-offset-1 ring-offset-canvas;
+  }
+
+  /* Warm Ember Selection */
+  ::selection {
+    background-color: #D94F0B !important;
+    color: #FFFFFF !important;
+  }
+
+  ::-moz-selection {
+    background-color: #D94F0B !important;
+    color: #FFFFFF !important;
+  }
+
+  [data-theme="dark"] ::selection,
+  .dark ::selection {
+    background-color: #F26522 !important;
+    color: #FFFFFF !important;
+  }
+
+  [data-theme="dark"] ::-moz-selection,
+  .dark ::-moz-selection {
+    background-color: #F26522 !important;
+    color: #FFFFFF !important;
+  }
+}
+
+/* Custom developer-grade scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-scrollbar-hover);
+}
+
+/* Enterprise Surface Helpers */
+.panel {
+  @apply bg-surface-1 border border-border-subtle rounded-lg;
+}
+
+.panel-elevated {
+  @apply bg-surface-2 border border-border-subtle rounded-lg shadow-elevated;
+}
+
+.panel-interactive {
+  @apply bg-surface-1 border border-border-subtle rounded-lg transition-all duration-150 hover:border-border-hover hover:bg-surface-2;
+}
+
+/* Monospace data numbers */
+.data-number {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+}
+
+/* Raycast / Linear Keyboard Shortcut Badges */
+.kbd {
+  @apply px-1.5 py-0.5 text-[10px] font-mono rounded bg-surface-2 border border-border-subtle text-text-muted font-medium inline-flex items-center justify-center leading-none select-none;
+}
+
+/* Segmented Control Pill */
+.tab-pill {
+  @apply px-3 py-1.5 rounded-md text-xs font-medium transition select-none flex items-center gap-1.5 cursor-pointer;
+}
+.tab-pill-active {
+  @apply bg-accent text-white border border-accent shadow-sm font-semibold;
+}
+.tab-pill-active svg {
+  @apply text-white !important;
+}
+.tab-pill-active span.font-mono,
+.tab-pill-active span[class*="bg-"] {
+  @apply bg-white/20 text-white border-transparent;
+}
+.tab-pill-inactive {
+  @apply text-text-secondary hover:text-text-primary hover:bg-surface-3/60 border border-transparent;
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Demo App - Dashboard</title>
+<style>
+  body { font: 16px system-ui, sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; color: #1d2733; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  form { display: grid; gap: 14px; max-width: 420px; padding: 20px; background: #f3f5f8; border-radius: 8px; margin: 16px 0; }
+  form[hidden] { display: none; }
+  input[type=text], button { font: inherit; padding: 8px; }
+  label > input[type=text], [role=combobox] { display: block; width: 100%; box-sizing: border-box; text-align: left; }
+  [role=listbox] { list-style: none; margin: 0; padding: 0; border: 1px solid #aab4c0; background: #fff; }
+  [role=option] { padding: 8px; cursor: pointer; }
+  canvas { background: #fff; border: 1px solid #aab4c0; display: block; }
+  .error { color: #b42318; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #d5dbe2; }
+</style>
+</head>
+<body>
+<header><h1>Users</h1><span data-testid="signed-in-as"></span></header>
+<button id="add" type="button">Add user</button>
+
+<form hidden novalidate>
+  <label>Full name * <input type="text" name="name"></label>
+  <label>Email * <input type="text" name="email" placeholder="name@example.com"></label>
+  <div>
+    <span id="role-label">Role</span>
+    <button type="button" role="combobox" aria-labelledby="role-label" aria-expanded="false" aria-controls="roles">Select a role</button>
+    <ul id="roles" role="listbox" aria-labelledby="role-label" hidden>
+      <li role="option">Admin</li><li role="option">Developer</li><li role="option">Tester</li>
+    </ul>
+  </div>
+  <label>Start date <input type="text" name="startDate" placeholder="dd/mm/yyyy"></label>
+  <div role="radiogroup" aria-label="Status">
+    <label><input type="radio" name="status" value="active" checked> Active</label>
+    <label><input type="radio" name="status" value="inactive"> Inactive</label>
+  </div>
+  <div>
+    <button id="browse" type="button">Browse...</button> <span data-testid="uploaded-file">No file chosen</span>
+    <input id="file" type="file" hidden>
+  </div>
+  <div>Signature * <canvas width="380" height="110" aria-label="Signature"></canvas></div>
+  <div id="errors" class="error"></div>
+  <button>Save</button>
+</form>
+
+<label>Filter by email <input id="filter" type="text"></label>
+<table role="grid">
+  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Start date</th><th>Status</th><th>Document</th><th>Action</th></tr></thead>
+  <tbody></tbody>
+</table>
+<p id="count"></p>
+<dialog><p>Are you sure you want to delete this user?</p><button id="proceed" type="button">Proceed</button> <button id="cancel" type="button">Cancel</button></dialog>
+
+<script>
+  const $ = (selector) => document.querySelector(selector);
+  const token = sessionStorage.getItem('token');
+  if (!token) location.href = '/login';
+  const request = (path, method = 'GET', data) =>
+    fetch(path, { method, headers: { Authorization: `Bearer ${token}` }, body: data && JSON.stringify(data) });
+  $('[data-testid=signed-in-as]').textContent = sessionStorage.getItem('username');
+
+  let latest = 0;
+  let deleteId;
+  async function refresh() {
+    const mine = ++latest;
+    const list = await (await request(`/api/users?search=${encodeURIComponent($('#filter').value)}`)).json();
+    if (mine !== latest) return; // a newer refresh is on its way
+    $('tbody').replaceChildren(...list.data.map((user) => {
+      const row = document.createElement('tr');
+      for (const field of ['name', 'email', 'role', 'startDate', 'status', 'document']) {
+        const cell = row.insertCell();
+        cell.setAttribute('role', 'gridcell');
+        cell.textContent = user[field] ?? '';
+      }
+      const action = row.insertCell();
+      action.setAttribute('role', 'gridcell');
+      const button = document.createElement('button');
+      button.textContent = 'Delete';
+      button.setAttribute('aria-label', 'Delete user');
+      button.onclick = () => { deleteId = user.id; $('dialog').showModal(); };
+      action.append(button);
+      return row;
+    }));
+    $('#count').textContent = `Showing ${list.total} users`;
+  }
+  $('#filter').oninput = refresh;
+  $('#cancel').onclick = () => $('dialog').close();
+  $('#proceed').onclick = async () => { await request(`/api/users/${deleteId}`, 'DELETE'); $('dialog').close(); refresh(); };
+
+  // New user form
+  const form = $('form'), role = $('[role=combobox]'), roles = $('#roles'), canvas = $('canvas'), pen = canvas.getContext('2d');
+  let signed = false, drawing = false;
+  const toggleRoles = (open) => { roles.hidden = !open; role.setAttribute('aria-expanded', String(open)); };
+  $('#add').onclick = () => { form.hidden = false; };
+  role.onclick = () => toggleRoles(roles.hidden);
+  roles.onclick = (event) => {
+    if (!event.target.matches('[role=option]')) return;
+    role.textContent = role.dataset.value = event.target.textContent;
+    toggleRoles(false);
+  };
+  $('#browse').onclick = () => $('#file').click();
+  $('#file').onchange = () => { $('[data-testid=uploaded-file]').textContent = $('#file').files[0]?.name ?? 'No file chosen'; };
+  canvas.onpointerdown = (e) => { drawing = true; pen.beginPath(); pen.moveTo(e.offsetX, e.offsetY); };
+  canvas.onpointermove = (e) => { if (drawing) { pen.lineTo(e.offsetX, e.offsetY); pen.stroke(); signed = true; } };
+  window.addEventListener('pointerup', () => { drawing = false; });
+
+  const showErrors = (messages) => $('#errors').replaceChildren(...messages.map((text) => {
+    const line = document.createElement('div');
+    line.textContent = text;
+    return line;
+  }));
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    const errors = [!data.name && 'Full name is required', !data.email && 'Email is required', !signed && 'Signature is required'].filter(Boolean);
+    showErrors(errors);
+    if (errors.length) return;
+    data.role = (role.dataset.value ?? 'Tester').toLowerCase();
+    data.document = $('#file').files[0]?.name;
+    const res = await request('/api/users', 'POST', data);
+    if (!res.ok) { showErrors([(await res.json()).error]); return; }
+    form.reset(); form.hidden = true; signed = false;
+    pen.clearRect(0, 0, canvas.width, canvas.height);
+    role.textContent = 'Select a role'; delete role.dataset.value;
+    $('[data-testid=uploaded-file]').textContent = 'No file chosen';
+    refresh();
+  };
+  refresh();
+</script>
+</body>
+</html>

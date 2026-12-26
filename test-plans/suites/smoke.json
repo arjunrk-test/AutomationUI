@@ -1,0 +1,6 @@
+{
+  "name": "Smoke",
+  "retries": 1,
+  "files": ["login.spec.js"],
+  "tests": []
+}

@@ -1,0 +1,45 @@
+{
+  "name": "automation-studio-template",
+  "version": "1.0.0",
+  "description": "Playwright test automation framework with Automation Studio, a local web UI to write, run and report on tests.",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:chrome": "playwright test --project=chrome",
+    "test:edge": "playwright test --project=edge",
+    "test:api": "playwright test --project=api",
+    "test:list": "playwright test --list",
+    "suite": "node scripts/run-suite.js",
+    "suite:all": "node scripts/run-suite.js --all",
+    "report": "playwright show-report",
+    "sample-app": "node sample-app/server.js",
+    "codegen": "playwright codegen",
+    "test:teams": "node scripts/notifications/teams-test.js",
+    "notify": "node scripts/notifications/notification-manager.js",
+    "studio": "node automation-ui/backend/src/server.js",
+    "studio:install": "npm ci --prefix automation-ui/backend && npm ci --prefix automation-ui/frontend",
+    "studio:build": "npm run build --prefix automation-ui/frontend"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.1.0",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.3",
+    "diff": "^9.0.0",
+    "jszip": "^3.7.1",
+    "mammoth": "^1.13.0",
+    "nodemailer": "^10.0.13",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

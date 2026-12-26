@@ -1,0 +1,25 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/reports/
+
+# Secrets (SMTP login, Teams webhook URLs, API tokens). Keep this file out of git:
+# fill in .env.local on each machine, and use CI secrets on CI.
+.env.local
+
+
+# Automation Studio: written on each machine. The MCP files can contain real API tokens.
+.mcp.json
+.agents/
+/audit-log.json
+/test-plans/mcp-servers.json
+/test-plans/agent-workspaces.json
+/test-plans/jenkins-config.json
+*.bak
+*.tmp
+dist/

@@ -1,0 +1,41 @@
+{
+  "projectName": "My Project",
+  "description": "UI and API test automation for My Project",
+  "team": "QA Automation",
+  "environment": "QA",
+  "applicationUrl": "https://your-application.example.com",
+
+  "email": {
+    "enabled": false,
+    "sendOn": "always",
+    "from": "QA Automation <sender@your-company.com>",
+    "to": ["qa-team@your-company.com"],
+    "cc": [],
+    "bcc": [],
+    "subjectPrefix": "[My Project QA]",
+    "charts": true,
+    "attachReports": true,
+    "maxAttachmentMB": 10,
+    "reportUrl": "",
+    "smtp": {
+      "host": "smtp.office365.com",
+      "port": 587,
+      "secure": false
+    }
+  },
+
+  "teams": {
+    "enabled": false,
+    "project": "project1",
+    "historySize": 50,
+    "retries": 3,
+    "timeoutMs": 15000,
+    "projects": {
+      "project1": {
+        "displayName": "My Project",
+        "webhookUrlEnv": "TEAMS_PROJECT1_WEBHOOK_URL",
+        "reportUrl": ""
+      }
+    }
+  }
+}

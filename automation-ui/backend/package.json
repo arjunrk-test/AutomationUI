@@ -1,0 +1,26 @@
+{
+  "name": "automation-studio-backend",
+  "version": "1.0.0",
+  "description": "Localhost backend API and execution orchestrator for Automation Studio",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node src/tests/api.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mammoth": "^1.13.0",
+    "multer": "^2.5.0",
+    "node-pty": "^1.1.0",
+    "ws": "^8.22.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "@types/ws": "^8.18.2"
+  }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Demo App - Login</title>
+<style>
+  body { font: 16px system-ui, sans-serif; display: grid; place-items: center; min-height: 90vh; background: #f3f5f8; color: #1d2733; }
+  form { background: #fff; padding: 32px; border-radius: 8px; width: 300px; display: grid; gap: 12px; }
+  input, button { font: inherit; padding: 8px; width: 100%; box-sizing: border-box; }
+  [role=alert] { color: #b42318; min-height: 1.3em; margin: 0; }
+</style>
+</head>
+<body>
+<form novalidate>
+  <h1>Demo App</h1>
+  <label>Email <input id="email" type="email" autocomplete="off"></label>
+  <label>Password <input id="password" type="password"></label>
+  <button>Log in</button>
+  <p role="alert"></p>
+</form>
+<script>
+  document.querySelector('form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const username = document.querySelector('#email').value;
+    const res = await fetch('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password: document.querySelector('#password').value }) });
+    const body = await res.json();
+    if (!res.ok) { document.querySelector('[role=alert]').textContent = body.error; return; }
+    sessionStorage.setItem('token', body.token);
+    sessionStorage.setItem('username', username);
+    location.href = '/dashboard';
+  });
+</script>
+</body>
+</html>

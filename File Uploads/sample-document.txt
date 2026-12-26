@@ -1,0 +1,1 @@
+Sample file used by the upload example. Put the files your tests upload in this folder.

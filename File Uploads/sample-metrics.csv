@@ -1,0 +1,4 @@
+TestName,Status,DurationMs
+login,passed,1200
+search,passed,900
+logout,failed,450

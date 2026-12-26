@@ -1,0 +1,24 @@
+{
+  "account": {
+    "accountNumber": "ACC-000001",
+    "accountType": "Individual",
+    "status": "Active",
+    "currency": "USD",
+    "holder": {
+      "fullName": "Jane Example",
+      "email": "jane@example.com",
+      "phone": "+10000000000",
+      "country": "Exampleland"
+    },
+    "preferences": {
+      "language": "en",
+      "newsletter": true
+    },
+    "features": [
+      {
+        "name": "Notifications",
+        "enabled": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Regression",
+  "retries": 1,
+  "files": ["login.spec.js", "users.spec.js", "comparisons.spec.js"],
+  "tests": []
+}
